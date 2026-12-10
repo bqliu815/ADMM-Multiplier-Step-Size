@@ -77,7 +77,8 @@ def positive_certificate():
                 for i,p in enumerate(derivative) for v in p.values())
     delta = min((2-LOWER)/2, kappa/(2*m))
     assert delta>0 and LOWER+delta<2 and delta*m<=kappa/2
-    print('PASS: strict right continuation of the lower endpoint', flush=True)
+    assert m - 1 < F(826, 1000) and delta >= F(1, 10**15)
+    print('PASS: coefficient sum < 0.826; convergence through L + 10^-15', flush=True)
 
 
 def upper_certificate():
