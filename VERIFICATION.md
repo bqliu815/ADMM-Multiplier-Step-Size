@@ -10,7 +10,7 @@ python3 -I -S -B verification/check_direction.py
 python3 -I -S -B verification/algebra.py
 ```
 
-The input digests cover the exact files used in this release. The driver checks them before invoking any verifier. Use the archive's original line endings. Optimized Python execution disables assertions and is rejected.
+Before running the checks, the driver compares the seven Python files and the three certificate files with [SHA256SUMS](SHA256SUMS). Keep the original line endings and leave Python assertions enabled. All sign tests use integer or rational arithmetic. Decimal values in the output are for inspection only.
 
 ## Five-cycle examples
 

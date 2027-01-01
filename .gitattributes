@@ -1,5 +1,3 @@
-# Historical releases have their own versioned archives.
-archive/earlier_versions export-ignore
 /certificates/*.json text eol=lf
 /verification/*.py text eol=lf
 /run_checks.py text eol=lf

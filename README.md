@@ -1,28 +1,32 @@
-# Exact certificates for classical two-block ADMM
+# The convergence threshold for the multiplier step size in classical two-block ADMM
 
-Verification code and data for *The convergence threshold for the multiplier step size in classical two-block ADMM*, by Benqi Liu, Qiming Dai, Zaiwen Wen and Michael Ulbrich.
+Verification code and exact certificates for the paper by Benqi Liu, Qiming Dai, Zaiwen Wen and Michael Ulbrich.
 
-The paper studies the multiplier update $\lambda^{k+1}=\lambda^k+\gamma\beta(Ax^{k+1}+By^{k+1}-b)$ with a fixed penalty $\beta>0$. The finite certificates in this release support the bounds
+## Run the checks
 
-$$
-1.88688260529 < \Gamma_* < 1.8868826109139751.
-$$
-
-The scripts check the finite inequalities used in the proofs. The passage from periodic inequalities to convergence, the characterization of the threshold and the endpoint theorems are proved in the paper. The general convex case at equality remains open.
-
-## Reproduce the checks
-
-Use Python 3.9 or later. From the root of the extracted [v2.0.0 release](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/releases/tag/v2.0.0) or a checkout of that tag, run
+From the repository root, run
 
 ```sh
 python3 run_checks.py
 ```
 
-No installation, optimization solver, external data or network access is needed. Leave assertions enabled. The driver verifies [SHA256SUMS](SHA256SUMS), then runs each check in a separate Python process using only the standard library. A failed test exits with a nonzero status. The last line of a successful run is `PASS all finite checks`.
+The scripts require Python 3.9 or later and use only the standard library. No solver, additional packages or network access are needed. The final line of a successful run is `PASS all finite checks`.
 
-All sign tests use integers or rational numbers. Decimal approximations printed in the log are for inspection only. The computation starts from the supplied witnesses, so reproducing the numerical search that found them is unnecessary.
+## What the code verifies
 
-## Which files verify each result?
+For a fixed penalty $\beta>0$, the paper studies the multiplier update
+
+$$
+\lambda^{k+1}=\lambda^k+\gamma\beta(Ax^{k+1}+By^{k+1}-b).
+$$
+
+The certificates give the bounds
+
+$$
+1.88688260529 < \Gamma_* < 1.8868826109139751.
+$$
+
+The scripts verify the finite inequalities and algebraic identities using integer and rational arithmetic. The paper proves how these checks imply the convergence and counterexample results. Convergence at the threshold remains open for general convex objectives.
 
 | Paper | Computation | Input |
 |---|---|---|
@@ -34,10 +38,6 @@ All sign tests use integers or rational numbers. Decimal approximations printed 
 
 The two unit-circle checks share [exact Bernstein arithmetic](verification/bernstein.py). The [verification guide](VERIFICATION.md) explains the normalization, why the finite tests suffice, and the numerical values reported by the checkers. The [reference log](expected-output.txt) records one successful run.
 
-## Version and citation
-
-The release version is independent of the manuscript version number. Cite [v2.0.0](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/releases/tag/v2.0.0) using [CITATION.cff](CITATION.cff). The current paper uses 512 lags and a period of 4096. The [earlier verification package](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/tree/3b3089de96a00007e5e9bf20c26c2284f803739c) covers different certificates, including periods 48 and 1024. It remains available in the Git history and under `archive/earlier_versions/` in a full clone. No archived file is used by the current driver.
-
 ## License
 
-The [MIT license](LICENSE) covers the new verification software, certificate data and documentation in this release. The material in `archive/earlier_versions/` retains its original terms and is excluded from release archives. The paper itself is separate from this license.
+The verification code, certificate data and documentation are covered by the [MIT license](LICENSE).
