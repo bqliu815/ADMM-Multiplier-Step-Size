@@ -1,46 +1,43 @@
-# Verification supplement
+# Exact certificates for classical two-block ADMM
 
-Supplement to *The multiplier step size in classical two-block ADMM: convergence and counterexamples* by Benqi Liu, Qiming Dai, Zaiwen Wen, and Michael Ulbrich.
+Verification code and data for *The convergence threshold for the multiplier step size in classical two-block ADMM*, by Benqi Liu, Qiming Dai, Zaiwen Wen and Michael Ulbrich.
 
-## Running the checks
+The paper studies the multiplier update $\lambda^{k+1}=\lambda^k+\gamma\beta(Ax^{k+1}+By^{k+1}-b)$ with a fixed penalty $\beta>0$. The finite certificates in this release support the bounds
 
-Open a terminal in the directory containing this README and `verify_counterexamples.py`. For the arXiv source, this directory is `anc/`. For the journal supplement, extract the ZIP archive and enter `ADMM-verification/`. The four verification commands below use only the Python 3.9 or later standard library and require assertions to be enabled.
+$$
+1.88688260529 < \Gamma_* < 1.8868826109139751.
+$$
+
+The scripts check the finite inequalities used in the proofs. The passage from periodic inequalities to convergence, the characterization of the threshold and the endpoint theorems are proved in the paper. The general convex case at equality remains open.
+
+## Reproduce the checks
+
+Use Python 3.9 or later. From the root of the extracted [v2.0.0 release](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/releases/tag/v2.0.0) or a checkout of that tag, run
 
 ```sh
-python3 -I -S -B verify_counterexamples.py
-python3 -I -S -B core/verify.py
-python3 -I -S -B core/realizations.py
-python3 -I -S -B endpoint/verify.py
+python3 run_checks.py
 ```
 
-| Command target | Verified quantities and manuscript location |
-| --- | --- |
-| `verify_counterexamples.py` | Three PASS lines cover the explicit five-cycle in Section 2, the 48-cycle and geometric growth in Section 4.3, and the 1024-cycle in Section 4.2. The five-cycle checks include the projection table, the squared residual 236, the gradients, and the objective value 0.0094. For the 1024-cycle the script verifies strictly positive support margins at γ′ = U − 10⁻¹⁷ and strictly positive slopes in γ for all 2048 comparisons. At 1.88689 it also checks each support directly and gives a positive lower bound for the squared residual. |
-| `core/verify.py` | The JSON report gives PASS for the 224 positive pivots across four finite-memory intervals in Section 3.3 and Appendix A. For period 48 it checks positive definiteness of the common matrix 2K − I and the base-cycle support inequalities with the archived parameters. |
-| `core/realizations.py` | The JSON report gives PASS for the strict support, smooth interpolation, and geometric growth checks for the archived period-48 construction. |
-| `endpoint/verify.py` | The unit-circle tests in Sections 3.4–3.5 give Bernstein leaf counts (7, 9) at 1.885 and (7, 24) at L. The script also checks the 2048 strict cyclic support comparisons from Section 4.2 and the continuation arguments for both endpoint bounds. The coefficient sum for the derivative of the quotient is below 0.826, verifying convergence through L + 10⁻¹⁵ in Theorem 1.1. The final PASS line reports the strict bounds on the uniform convergence threshold. |
+No installation, optimization solver, external data or network access is needed. Leave assertions enabled. The driver verifies [SHA256SUMS](SHA256SUMS), then runs each check in a separate Python process using only the standard library. A failed test exits with a nonzero status. The last line of a successful run is `PASS all finite checks`.
 
-## Period-48 parameters and checks
+All sign tests use integers or rational numbers. Decimal approximations printed in the log are for inspection only. The computation starts from the supplied witnesses, so reproducing the numerical search that found them is unnecessary.
 
-Both constructions use the three integer rows in `core/cycle48.json`. These determine K. The Gram matrix is H = 2K − I + 3hhᵀ, where h = (−σv, γ₀v), vᵢ = (−1)ⁱ, and γ₀ = 1.887. The 96 positive leading principal minors of 2K − I verified by `core/verify.py` establish positive definiteness of H for either choice of σ.
+## Which files verify each result?
 
-| Construction | σ | Auxiliary weight ε | Smooth periodic orbit at χ = 1 | Growing orbit |
-| --- | --- | --- | --- | --- |
-| Section 4.3 and Appendix B, checked by `verify_counterexamples.py` | 1 | 1 | Squared hinges with t = 10⁻⁷ | χ = 1 + 10⁻⁷ |
-| Archived construction, checked by `core/realizations.py` | 6887062879763/6697811464000 (the JSON field `sigma`) | 1/100 | Smooth interpolation inequalities with computed constants | χ = 1 + 10⁻¹² |
+| Paper | Computation | Input |
+|---|---|---|
+| Proposition 2.1 and Sections 3.1, 3.4 | [Five-cycle, improved example and geometric growth](verification/check_five.py) | Exact constants in the script |
+| Lemma 3.9, lower endpoint | [Weights, moments, five component bounds and determinant positivity](verification/lower_bound.py) | [Rational weights](certificates/global_lower.json) |
+| Lemma 3.9, upper endpoint | [All 8190 margins and their slopes](verification/upper_bound.py) | [4096 integer state rows](certificates/period4096_states.json) |
+| Lemma 3.10, Proposition 3.11 and Section 5.2 | [Five tests, common direction and endpoint constants](verification/check_direction.py) | [Five sets of finite test vectors](certificates/support28.json) |
+| Sections 3–5 | [Symbolic identities for the dual matrices, averages and perturbations](verification/algebra.py) | Integer Laurent polynomials |
 
-For Section 4.3 the checker first verifies the base-cycle supports and their slopes in γ. At γ = γ̂ the augmented supports exceed 2 in both blocks. Subtracting t times each vertex from its normal leaves all comparisons with other vertices and the origin greater than 2. This gives exactly one active squared hinge at each vertex. For the separate pair of objectives giving geometric growth, the supports exceed 1 at the stated χ and the residual is nonzero. Section 4.3 proves how these finite checks imply the claimed trajectories and the dimension bound of 96.
+The two unit-circle checks share [exact Bernstein arithmetic](verification/bernstein.py). The [verification guide](VERIFICATION.md) explains the normalization, why the finite tests suffice, and the numerical values reported by the checkers. The [reference log](expected-output.txt) records one successful run.
 
-## From the numerical search to the certified data
+## Version and citation
 
-For the lower bound, the search increased the maximum lag from 128 to 256. It adjusted coefficients of perturbation directions that preserve equality of the two signed first moments. The accepted perturbation used half of the proposed coefficients. Each coefficient was rounded on a grid of spacing 10⁻¹⁶ before combining the rational directions and normalizing all weights. The two block moments are equal. The zero in the signed-moment formula in `endpoint/README.txt` refers to their difference. The common origin coefficient ω enters each block’s supply and is counted once in the weight normalization. The final whole-circle test uses ε = κ = 10⁻¹⁴.
+The release version is independent of the manuscript version number. Cite [v2.0.0](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/releases/tag/v2.0.0) using [CITATION.cff](CITATION.cff). The current paper uses 512 lags and a period of 4096. The [earlier verification package](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/tree/3b3089de96a00007e5e9bf20c26c2284f803739c) covers different certificates, including periods 48 and 1024. It remains available in the Git history and under `archive/earlier_versions/` in a full clone. No archived file is used by the current driver.
 
-For the period-1024 example, the numerical semidefinite search used γ = 1.886882673405. The two eigenvectors of each of the 512 independent Fourier blocks supplied 1,024 candidate directions. Their real and imaginary components were rounded on a grid of spacing 10⁻¹² before forming the linear-program columns. Another 32 directions came from an earlier dual solve. At γ = 1.886882656125216 the linear program selected 75 directions at distinct frequencies. Multiplying each selected direction by the square root of its weight and then rounding each component on a grid of spacing 10⁻¹⁶ gave the factor coordinates in `endpoint/periodic.json`. The verification commands above start from the resulting rational data.
+## License
 
-## Data and proofs
-
-The paper's bounds are L = 1.886882470025 and U = 1.886882643762680. Section 3.6 concludes that the threshold exceeds L. Section 4.2 constructs a periodic counterexample at γ′ < U. Sections 2 and 4.1 explain how the projection tests imply an actual ADMM trajectory.
-
-The JSON files in `core/` and `endpoint/` contain the integer and rational input data from the archived certificate release. The 1024-cycle verifier encloses the roots of unity using outward-rounded rational intervals. [Archived certificate release](https://github.com/bqliu815/ADMM-Multiplier-Step-Size/tree/dbc85ba3e257a389e95106c2b3c50431ce1ef9d1)
-
-The Lean 4 proofs cover convergence through 1.885 and the archived period-48 construction. [Lean 4 formalization](https://optpku.github.io/ReasBook/versions/v4.32.0/papers/glowinski_admm_counterexample/)
+The [MIT license](LICENSE) covers the new verification software, certificate data and documentation in this release. The material in `archive/earlier_versions/` retains its original terms and is excluded from release archives. The paper itself is separate from this license.
