@@ -57,7 +57,16 @@ For these weights $L(H_L)_{11}+(H_L)_{22}=\Re X\ge\omega>0$. A positive determin
 | X slope | 2 | 0.027 |
 | Y slope | 4094 | 0.019 |
 
-Only the 4095 nonzero lags in each block are required. On centered states the margin at the origin follows by averaging. Affinity in the step factor proves strict positivity for every γ ≥ U.
+The script checks the average margins for the 4095 nonzero lags in each block. Since each margin is affine in $\gamma$ and has positive slope, strict positivity at $U$ implies strict positivity for every $\gamma\ge U$.
+
+Centering alone need not make the margin at the origin positive at every phase. After applying the cyclic construction of Lemma 3.1 to the centered sequence $s$, the margin at the origin in block $\ell$ at each phase $i$ is
+
+$$
+\langle\widetilde\zeta_{\ell,i},\widetilde u_{\ell,i}\rangle
+=\frac{1}{N}\sum_{j=1}^{N-1} S_{\ell,j}(s)>0.
+$$
+
+The term at lag zero vanishes, so the sum has $N-1$ terms and the divisor is $N$.
 
 The search that produced the candidate grouped the original Fourier factors by frequency, preserving their order within each group. Assign the first and second factors to spatial coordinates 1 and 2, fill missing factors with zero and use conjugates at the negative frequencies. Each factor encodes the two complex entries using successive real and imaginary parts. Apply the unnormalized inverse Fourier sum with positive exponent, divide by $64\cdot10^{66}$, multiply by $10^{16}$ and round to the nearest integer. The second multiplier column is zero. Only the resulting integers enter the proof. No Fourier transform, trigonometric approximation or external numerical library is required for the verification.
 
