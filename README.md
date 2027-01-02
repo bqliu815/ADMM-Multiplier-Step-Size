@@ -4,19 +4,19 @@ Benqi Liu, Qiming Dai, Zaiwen Wen, and Michael Ulbrich
 
 [Python code](verification/) · [Certificate data](certificates/) · [Verification guide](VERIFICATION.md)
 
-Under standard solvability assumptions, classical two-block ADMM converges for multiplier step factors $\gamma$ in the interval $(0,(1+\sqrt{5})/2)$. Glowinski asked whether this interval could be extended to $(0,2)$ for general convex objectives.
+Under standard solvability assumptions, classical two-block ADMM converges for multiplier step factors $\gamma$ in the interval $(0,(1+\sqrt{5})/2)$. Glowinski asked whether this interval could be extended to $(0,2)$ for general convex objective functions.
 
-We answer this question in the negative by constructing an explicit five-cycle in $\mathbb{R}^5$ at $\gamma=1.99$, even for smooth strongly convex objectives. More generally, we determine the sharp convergence threshold $\Gamma_{\ast}$ and establish the bounds
+We answer this question in the negative by constructing an explicit five-cycle in $\mathbb{R}^5$ at $\gamma=1.99$, even for smooth strongly convex objective functions. More generally, we determine the sharp convergence threshold $\Gamma_{\ast}$ and establish the bounds
 
 $$
 1.88688260529 < \Gamma_{\ast} < 1.8868826109139751.
 $$
 
-We consider finite-dimensional problems with proper lower semicontinuous convex objectives and a Karush–Kuhn–Tucker (KKT) point. For $0<\gamma<\Gamma_{\ast}$ and any fixed positive penalty, we prove that the constraint images, objective values and multipliers converge along every well-defined exact ADMM trajectory.
+We consider finite-dimensional problems with proper lower semicontinuous convex objective functions and a Karush–Kuhn–Tucker (KKT) point. For $0<\gamma<\Gamma_{\ast}$ and any fixed positive penalty, we prove that the constraint images, objective function values and multipliers converge along every well-defined exact ADMM trajectory.
 
-For every $\gamma>\Gamma_{\ast}$, we construct a periodic orbit with constant positive residual norm and a trajectory with geometrically growing residuals. Both examples can be realized with strongly convex objectives having globally Lipschitz gradients.
+For every $\gamma>\Gamma_{\ast}$, we construct a periodic orbit with constant positive residual norm and a trajectory with geometrically growing residuals. Both examples can be realized with $C^\infty$ strongly convex objective functions with globally Lipschitz gradients.
 
-At $\gamma=\Gamma_{\ast}$, convergence holds if either objective is strongly convex or has a globally Lipschitz gradient on its entire ambient space. The general case at equality remains open.
+At $\gamma=\Gamma_{\ast}$, convergence holds along every well-defined exact trajectory if either objective function is strongly convex or has a globally Lipschitz gradient on its entire space. The general case at equality remains open.
 
 Although an ADMM trajectory may diverge without ever repeating a state, periodic orbits on pairs of intersecting polytopes suffice to determine the universal convergence threshold.
 
